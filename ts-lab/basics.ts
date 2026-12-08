@@ -32,3 +32,31 @@ function isFinalStatus(status: OrderStatus): boolean {
 
 console.log(isFinalStatus("done"))
 console.log(isFinalStatus("new"))
+
+function parseQuantity(raw: unknown): number | null {
+  if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) {
+    return raw
+  }
+  if (typeof raw === "string") {
+    const n = Number(raw)
+    if (Number.isInteger(n) && n > 0) {
+      return n
+    }
+  }
+  return null
+}
+
+console.log(parseQuantity("2"))
+console.log(parseQuantity(2))
+console.log(parseQuantity(2.5))
+console.log(parseQuantity(-1))
+
+type Discount = 0 | 5 | 10 | 15
+
+function applyDiscount(total: number, discount: Discount): number {
+  return total - (total * discount) / 100
+}
+
+console.log(applyDiscount(1000, 0))
+console.log(applyDiscount(1000, 10))
+console.log(applyDiscount(1000, 15))
